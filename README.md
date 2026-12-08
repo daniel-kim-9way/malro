@@ -11,6 +11,7 @@
 
 - **단축키를 누른 채 말하고 손을 떼면** 정리된 문장이 입력칸에 들어갑니다. 짧게 눌러 켜고 다시 눌러 끌 수도 있습니다.
 - 입력칸이 없어도 됩니다. 결과는 **항상 클립보드에도** 남습니다.
+- **0.9.0부터 Cohere 2 · Cohere 2 Nano 받아쓰기 모델을 고를 수 있습니다(Windows).** Nano는 7.7초 문장을 RX 6600 XT에서 0.16초에 받아썼습니다.
 - **그래픽카드로 받아쓸 수 있습니다(Windows).** Vulkan을 지원하는 AMD·인텔·NVIDIA 외장 카드면 됩니다. RX 6600 XT에서는 CPU보다 6배쯤 빨랐습니다.
   CPU에 붙은 내장 그래픽은 CPU보다 느릴 수 있어서, 처리 장치를 ‘자동’으로 두면 빠른 쪽을 골라 씁니다.
 - 한 번에 **최대 10분**까지 말할 수 있습니다. 쉬는 구간마다 미리 인식해서 말을 마친 뒤 기다리는 시간을 줄입니다.
@@ -23,7 +24,7 @@
 
 ## 내 컴퓨터에서 처리한다는 뜻
 
-- 음성 인식은 **Whisper**, 문장 정리는 **Ollama**의 로컬 모델이 합니다. 둘 다 내 컴퓨터에서 돕니다.
+- 음성 인식은 **Whisper** 또는 **Cohere Transcribe 2.0**(Windows), 문장 정리는 **Ollama**의 로컬 모델이 합니다. 모두 내 컴퓨터에서 돕니다.
 - 말한 내용도, 정리된 글도 **외부로 나가지 않습니다.**
 - 그래서 **사용량 제한도, 구독료도 없습니다.**
 - 대신 모델을 한 번 내려받아야 하고(첫 실행 화면이 안내합니다), 컴퓨터 성능과 저장 공간을 씁니다.
@@ -31,7 +32,7 @@
 
 ## 설치 — Windows
 
-1. [Releases](https://github.com/daniel-kim-9way/malro/releases/latest)에서 `Malro-Setup-0.8.0-windows-x64.exe`를 받습니다.
+1. [Releases](https://github.com/daniel-kim-9way/malro/releases/latest)에서 `Malro-Setup-0.9.0-windows-x64.exe`를 받습니다.
 2. 실행하고 안내를 따릅니다. 관리자 권한은 필요 없습니다(내 계정 폴더에 설치됩니다).
 3. 첫 실행 화면에서 **PC 사양을 확인하고 맞는 모델을 추천**해 줍니다. 그대로 받으면 됩니다.
 
@@ -42,12 +43,12 @@
 
 **파일 확인** — 각 릴리스의 `SHA256SUMS.txt`와 비교하세요. PowerShell:
 ```powershell
-Get-FileHash .\Malro-Setup-0.8.0-windows-x64.exe -Algorithm SHA256
+Get-FileHash .\Malro-Setup-0.9.0-windows-x64.exe -Algorithm SHA256
 ```
 
 ## 설치 — 맥
 
-1. [Releases](https://github.com/daniel-kim-9way/malro/releases/latest)에서 `Malro-0.8.0-mac-intel.dmg`를 받아 열고, 말로를 `Applications` 폴더로 끌어다 놓습니다.
+1. [0.8.0 릴리스](https://github.com/daniel-kim-9way/malro/releases/tag/v0.8.0)에서 `Malro-0.8.0-mac-intel.dmg`를 받아 열고, 말로를 `Applications` 폴더로 끌어다 놓습니다.
 2. Apple 서명이 없어서 처음 한 번은 이렇게 엽니다.
    macOS 14 이하는 말로를 `Control` 키를 누른 채 클릭 → `열기`.
    macOS 15 이상은 한 번 열어 보고 막히면 `시스템 설정` → `개인정보 보호 및 보안` 맨 아래 `그래도 열기`.
@@ -86,4 +87,4 @@ shasum -a 256 Malro-0.8.0-mac-intel.dmg
 
 이 저장소는 **배포본을 받는 곳**입니다. 소스 코드는 포함하지 않습니다.
 설치 파일과 맥 앱에는 사용한 오픈소스의 라이선스 전문과 고지가 `licenses/` 폴더와 `THIRD-PARTY-NOTICES.txt`로 함께 들어갑니다.
-Whisper 모델과 Ollama 모델은 설치 파일에 포함되지 않고, 첫 실행 때 각 배포처에서 내려받습니다.
+Whisper · Cohere 모델과 Ollama 모델은 설치 파일에 포함되지 않고, 첫 실행 때 각 배포처에서 내려받습니다.
